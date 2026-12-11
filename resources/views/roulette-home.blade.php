@@ -34,7 +34,7 @@
 
   <h2>2. Tim dan putaran</h2>
   <div class="grid">
-    <button onclick="makeSession()"><b>POST /sessions</b><span>Buat sesi contoh (Ani, Budi, Cici, Dodi)</span></button>
+    <button onclick="makeSession()"><b>POST /sessions</b><span>Buat sesi contoh (rivanmar, damartir, fatsahrul, rizqoluck)</span></button>
     <button onclick="spinNext()"><b>POST /sessions/{id}/spin</b><span>Putar untuk pemain berikutnya</span></button>
     <button onclick="needSession(function(){ call('GET','/sessions/'+sid); })"><b>GET /sessions/{id}</b><span>Hasil tim (layar Your Team Roles)</span></button>
   </div>
@@ -53,7 +53,7 @@
 <script>
   var base = location.pathname.replace(/\/+$/, '');   // alamat halaman ini = /api
   var sid = null, next = 0;
-  var names = ['Ani', 'Budi', 'Cici', 'Dodi'];
+  var names = ['rivanmar', 'damartir', 'fatsahrul', 'rizqoluck'];
 
   function uuid() {
     if (window.crypto && crypto.randomUUID) { return crypto.randomUUID(); }
