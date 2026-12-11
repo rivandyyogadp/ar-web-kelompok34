@@ -8,6 +8,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::view('/', 'roulette-home');
 Route::get('/wheel', [RouletteController::class, 'wheel']);
 Route::post('/sessions', [RouletteController::class, 'createSession']);
 Route::get('/sessions/{sessionId}', [RouletteController::class, 'showSession']);
