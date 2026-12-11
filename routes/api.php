@@ -9,4 +9,8 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/wheel', [RouletteController::class, 'wheel']);
-Route::post('/spin', [RouletteController::class, 'spin']);
+Route::post('/sessions', [RouletteController::class, 'createSession']);
+Route::get('/sessions/{sessionId}', [RouletteController::class, 'showSession']);
+Route::put('/sessions/{sessionId}', [RouletteController::class, 'updateSession']);
+Route::delete('/sessions/{sessionId}', [RouletteController::class, 'deleteSession']);
+Route::post('/sessions/{sessionId}/spin', [RouletteController::class, 'spin']);
