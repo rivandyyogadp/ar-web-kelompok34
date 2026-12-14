@@ -15,3 +15,5 @@ Route::get('/sessions/{sessionId}', [RouletteController::class, 'showSession']);
 Route::put('/sessions/{sessionId}', [RouletteController::class, 'updateSession']);
 Route::delete('/sessions/{sessionId}', [RouletteController::class, 'deleteSession']);
 Route::post('/sessions/{sessionId}/spin', [RouletteController::class, 'spin']);
+Route::post('/feedback', [\App\Http\Controllers\FeedbackController::class, 'store']);
+Route::get('/feedback', [\App\Http\Controllers\FeedbackController::class, 'index']);
