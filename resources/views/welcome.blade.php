@@ -120,8 +120,8 @@ footer span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
 
   <div class="halftone"></div>
 
-  <h1>[<span class="judul-1">CIVIE</span><br><span class="judul-2">CLASS</span>]<small>—“Self-reverence, self-knowledge, and self-control lead to sovereign power.”</small></h1>
-  <a class="btn" href="#tentang">Start ↓</a>
+  <h1>[<span class="judul-1">CIVIE</span><br><span class="judul-2">CLASS</span>]<small>—“ Start Adventure! ”</small></h1>
+  <a class="btn" href="#about">Start ↓</a>
 
   <div class="row">
     <span class="tiny">Civie</span>
@@ -138,11 +138,11 @@ footer span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
     <h2>ABOUT<br>GAME</h2>
   </div>
   <div class="bottom">
-    <div class="photo ph">
-      <!-- Ganti baris di bawah dengan: <img src="URL_GAMBAR" alt="..."> -->
-      <div class="ph-text">[ photo / board illustration ]</div>
-    </div>
+  <div class="photo ph" style="position:relative;overflow:hidden;">
+    <img src="{{ asset('board.png') }}" alt="Papan permainan Civie Class" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <div class="ph-text" style="position:absolute;left:0;right:0;bottom:0;padding:10px;text-align:center;background:rgba(0,0,0,.55);">[ photo / board illustration ]</div>
   </div>
+</div>
 </section>
 
 <!-- ============ 3. GALERI ============ -->
@@ -152,22 +152,27 @@ footer span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
   <p class="sub">Footage &amp; visual archive</p>
   <div class="orn">❦ ❦ ❦</div>
 
-  <div class="frames">
-    <!-- Nanti bagian kartu ini diganti perulangan dari database (tabel items) -->
-    <figure class="frame">
-      <div class="photo"><div class="ph-text">[ Photo 1 ]</div></div>
-      <figcaption>Title<small>lorem ipsum</small></figcaption>
-    </figure>
-    <figure class="frame">
-      <div class="photo"><div class="ph-text">[ Photo 2 ]</div></div>
-      <figcaption>Title<small>lorem ipsum</small></figcaption>
-    </figure>
-    <figure class="frame">
-      <div class="photo"><div class="ph-text">[ Photo 3 ]</div></div>
-      <figcaption>Title<small>lorem ipsum</small></figcaption>
-    </figure>
-  </div>
-</section>
+<div class="frames">
+  <!-- Nanti bagian kartu ini diganti perulangan dari database (tabel items) -->
+  <figure class="frame">
+    <div class="photo" style="position:relative;overflow:hidden;">
+      <img src="{{ asset('photo1.png') }}" alt="Cara bermain Civie Class" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;">
+    </div>
+    <figcaption>To Play<small>Teaming, Roleplay, Scan</small></figcaption>
+  </figure>
+  <figure class="frame">
+    <div class="photo" style="position:relative;overflow:hidden;">
+      <img src="{{ asset('photo2.png') }}" alt="Roulette peran" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;">
+    </div>
+    <figcaption>Roulette<small>Spin to get Role</small></figcaption>
+  </figure>
+  <figure class="frame">
+    <div class="photo" style="position:relative;overflow:hidden;">
+      <img src="{{ asset('photo3.png') }}" alt="Peran tim" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;">
+    </div>
+    <figcaption>Adventure<small>To Achieve the Dream City</small></figcaption>
+  </figure>
+</div>
 
 <!-- ============ 4. TIM ============ -->
 <section class="slide team" id="tim">
@@ -181,10 +186,12 @@ footer span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
 
   <div>
     <div class="credits">
-      <div><h3>Member 1</h3><p>[lorem] · [ipsum]</p></div>
-      <div><h3>Member 2</h3><p>[lorem] · [ipsum]</p></div>
-      <div><h3>Member 3</h3><p>[lorem] · [ipsum]</p></div>
-      <div><h3>Member 4</h3><p>[lorem] · [ipsum]</p></div>
+      <div><h3>Member 1</h3><p>[Damar]</p></div>
+      <div><h3>Member 2</h3><p>[Fathir]</p></div>
+      <div><h3>Member 3</h3><p>[Rivan]</p></div>
+      <div><h3>Member 4</h3><p>[Syahrul]</p></div>
+      <div><h3>Member 5</h3><p>[Rizqo]</p></div>
+      <div><h3>Member 6</h3><p>[Luki]</p></div>
     </div>
     <footer>
       <span>AR BOARD GAME</span>
