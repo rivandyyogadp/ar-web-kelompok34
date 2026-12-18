@@ -121,12 +121,63 @@ footer span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
   <div class="halftone"></div>
 
   <h1>[<span class="judul-1">CIVIE</span><br><span class="judul-2">CLASS</span>]<small>—“ Start Adventure! ”</small></h1>
-  <a class="btn" href="#about">Start ↓</a>
+  <a class="btn" href="#unduh">Start ↓</a>
 
   <div class="row">
     <span class="tiny">Civie</span>
     <span class="tiny">Class</span>
   </div>
+</section>
+
+<!-- ============ UNDUH GAME ============ -->
+<section class="slide unduh" id="unduh">
+  <style>
+    .unduh{background:var(--dark);color:var(--bone);display:flex;flex-direction:column;justify-content:space-between}
+    .unduh .u-body{text-align:center;padding:6vh 0}
+    .unduh h2{font-family:var(--heavy);font-size:clamp(3rem,11vw,8rem);line-height:.9;letter-spacing:-.03em;color:var(--bone)}
+    .unduh h2 span{color:var(--red)}
+    .unduh .u-sub{max-width:520px;margin:22px auto 40px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#b9b19d}
+    .unduh .u-row{display:flex;gap:56px;align-items:center;justify-content:center;flex-wrap:wrap}
+    .unduh #qr{background:#fff;padding:14px;border:1.5px solid var(--bone);box-shadow:8px 8px 0 var(--red);min-width:208px;min-height:208px;display:flex;align-items:center;justify-content:center;color:#333;font-size:.75rem}
+    .unduh .u-btn{display:inline-block;padding:16px 34px;background:var(--red);color:#fff;text-decoration:none;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;border:1.5px solid var(--red)}
+    .unduh .u-btn:hover{background:transparent;color:var(--bone);border-color:var(--bone)}
+    .unduh .u-file{display:block;margin-top:14px;font-size:.7rem;letter-spacing:.1em;color:#8a8478}
+    .unduh .u-note{max-width:520px;margin:40px auto 0;font-size:.7rem;letter-spacing:.04em;color:#8a8478}
+  </style>
+  <div class="row">
+    <span class="tiny">Download</span>
+    <span class="tiny">Android</span>
+    <span class="tiny">Gratis</span>
+  </div>
+
+  <div class="u-body">
+    <h2>UNDUH<br><span>GAME</span></h2>
+    <p class="u-sub">Pindai kode QR dengan HP, atau tekan tombol unduh.</p>
+    <div class="u-row">
+      <div id="qr"></div>
+      <div>
+        <!-- Jika tautan unduh berubah, ganti alamat href ini saja. QR ikut berubah otomatis. -->
+        <a id="apk-link" class="u-btn" href="https://github.com/rivandyyogadp/ar-web-kelompok34/releases/download/v1.0/CIVIE_CLASS_APK20.apk">Unduh APK ↓</a>
+        <span class="u-file">CIVIE_CLASS_APK20.apk · 142 MB · Android</span>
+      </div>
+    </div>
+    <p class="u-note">Ukuran file besar, sebaiknya pakai Wi-Fi. Jika HP bertanya, izinkan “Install dari sumber tidak dikenal” untuk browser yang dipakai.</p>
+  </div>
+
+  <div class="row">
+    <span class="tiny">Civie</span>
+    <span class="tiny">Class</span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('qr');
+      var url = document.getElementById('apk-link').href;
+      if (window.QRCode) { new QRCode(box, { text: url, width: 180, height: 180, colorDark: '#000000', colorLight: '#ffffff' }); }
+      else { box.textContent = 'QR tidak termuat. Pakai tombol unduh.'; }
+    })();
+  </script>
 </section>
 
 <!-- ============ 2. TENTANG GAME ============ -->
