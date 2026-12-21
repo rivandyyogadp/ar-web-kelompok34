@@ -159,7 +159,7 @@ footer span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
       <div>
         <!-- Jika tautan unduh berubah, ganti alamat href ini saja. QR ikut berubah otomatis. -->
         <a id="apk-link" class="u-btn" href="https://github.com/rivandyyogadp/ar-web-kelompok34/releases/download/v1.0/CIVIE_CLASS_APK21.apk">Unduh APK ↓</a>
-        <span class="u-file">CIVIE_CLASS_APK21.apk · 142 MB · Android</span>
+        <span class="u-file">CIVIE_CLASS_APK21.apk · 149 MB · Android</span>
       </div>
     </div>
     <p class="u-note">Ukuran file besar, sebaiknya pakai Wi-Fi. Jika HP bertanya, izinkan “Install dari sumber tidak dikenal” untuk browser yang dipakai.</p>
