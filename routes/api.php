@@ -17,3 +17,7 @@ Route::delete('/sessions/{sessionId}', [RouletteController::class, 'deleteSessio
 Route::post('/sessions/{sessionId}/spin', [RouletteController::class, 'spin']);
 Route::post('/feedback', [\App\Http\Controllers\FeedbackController::class, 'store']);
 Route::get('/feedback', [\App\Http\Controllers\FeedbackController::class, 'index']);
+
+// City DNA Scan
+Route::get('/city', [\App\Http\Controllers\CityController::class, 'index']);
+Route::post('/city', [\App\Http\Controllers\CityController::class, 'store']);
