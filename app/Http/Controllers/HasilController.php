@@ -57,7 +57,7 @@ class HasilController
     private function gambar(string $kode): ?string
     {
         foreach (['png', 'jpg', 'jpeg', 'webp'] as $ext) {
-            $file = "kota/{$kode}.{$ext}";
+            $file = "Kota/{$kode}.{$ext}";
             if (is_file(public_path($file))) {
                 return asset($file) . '?v=' . filemtime(public_path($file));
             }
