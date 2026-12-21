@@ -100,6 +100,11 @@ main{margin:0 var(--side);position:relative;z-index:2}
 .dna-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-top:34px}
 .dna-slot{border:1px dashed rgba(17,17,17,.4);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.64rem;color:#6d675a}
 .dna-slot.on{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red)}
+.dna-slot.on{position:relative;overflow:hidden}
+.dna-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dna-slot img ~ b,.dna-slot img ~ span{position:relative;background:rgba(0,0,0,.7);color:#fff;padding:0 6px}
+.dna-slot img ~ b{margin-top:auto}
+.dna-slot img ~ span{margin-bottom:6px}
 .dna-slot b{font-family:var(--heavy);font-size:clamp(.55rem,1vw,.95rem);white-space:nowrap}
 @media(max-width:600px){.dna-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
@@ -173,8 +178,8 @@ main{margin:0 var(--side);position:relative;z-index:2}
       @forelse($cities as $c)
         <div class="card">
           <span class="no">Scan #{{ $c['id'] }}</span>
-          <h3>Kota {{ $c['kode'] }}</h3>
-          <div class="when">{{ $c['forum'] ? $c['forum'].' · ' : '' }}{{ $c['waktu'] }} WIB</div>
+          <h3>{{ $c['forum'] ?: 'Kota '.$c['kode'] }}</h3>
+          <div class="when">Kota {{ $c['kode'] }} · {{ $c['waktu'] }} WIB</div>
           <ul>
             @foreach($c['kartu'] as $i => $k)
               <li><span class="nm">{{ $k['nama'] }}</span><span class="rl">Ronde {{ $i + 1 }}</span></li>
@@ -189,7 +194,12 @@ main{margin:0 var(--side);position:relative;z-index:2}
     <div class="dna-grid">
       @foreach($dna['slot'] as $slot)
         @if($slot)
-          <div class="dna-slot on"><b>{{ $slot['kode'] }}</b><span>×{{ $slot['jumlah'] }}</span></div>
+          <div class="dna-slot on">
+            @if($slot['gambar'])
+              <img src="{{ $slot['gambar'] }}" alt="Kota {{ $slot['kode'] }}">
+            @endif
+            <b>{{ $slot['kode'] }}</b><span>×{{ $slot['jumlah'] }}</span>
+          </div>
         @else
           <div class="dna-slot"><b>?</b></div>
         @endif
