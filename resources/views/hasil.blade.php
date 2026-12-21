@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Papan Hasil | Civie Class - Kelompok 34</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:only light;
   --paper:#e8e3d6; --paper2:#efebe0; --ink:#111; --red:#e10600; --dark:#141210; --bone:#d9d2c0; --gold:#DDAF32;
   --heavy:"Archivo Black","Arial Black",Impact,sans-serif;
   --serif:"Cormorant Garamond",Georgia,serif;
@@ -25,15 +27,16 @@ body::after{
 .row{display:flex;justify-content:space-between;gap:16px}
 
 /* ===== foto di ujung kiri dan kanan ===== */
-.side{position:fixed;top:0;bottom:0;width:var(--side);z-index:5;background:#26231f;overflow:hidden}
+.side{position:fixed;top:0;bottom:0;width:var(--side);z-index:5;background:var(--paper2);overflow:hidden}
 .side.left{left:0;border-right:3px solid var(--ink)}
 .side.right{right:0;border-left:3px solid var(--ink)}
 .side .ph-text{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;color:#8a8478;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
-.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.55) brightness(.95)}
-.side::after{
-  content:"";position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;
-  background:radial-gradient(circle,rgba(0,0,0,0) 38%,rgba(0,0,0,.6) 42%) 0 0/4px 4px;
-}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* OPSIONAL: efek titik halus di atas foto. Untuk mengaktifkan, hapus baris pembuka komentar ini dan baris penutup komentar di bawah.
+.side::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;
+  background:radial-gradient(circle,rgba(0,0,0,0) 38%,rgba(0,0,0,.25) 42%) 0 0/4px 4px}
+*/
 
 main{margin:0 var(--side);position:relative;z-index:2}
 .pad{padding:28px clamp(18px,3.5vw,48px)}
@@ -92,6 +95,13 @@ main{margin:0 var(--side);position:relative;z-index:2}
 .fb q{display:block;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.3;margin:8px 0 12px;quotes:"“" "”";word-break:break-word}
 .fb .who{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#8a8478}
 .kosong{font-size:.8rem;opacity:.7;border:1px dashed currentColor;padding:22px;text-align:center}
+
+/* City DNA: peta 27 kota */
+.dna-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-top:34px}
+.dna-slot{border:1px dashed rgba(17,17,17,.4);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.64rem;color:#6d675a}
+.dna-slot.on{border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red)}
+.dna-slot b{font-family:var(--heavy);font-size:clamp(.55rem,1vw,.95rem);white-space:nowrap}
+@media(max-width:600px){.dna-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* kaki halaman */
 .foot{padding:30px clamp(18px,3.5vw,48px);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;border-top:2px solid var(--ink)}
@@ -153,6 +163,40 @@ main{margin:0 var(--side);position:relative;z-index:2}
     </div>
   </section>
 
+  <!-- ============ CITY DNA ============ -->
+  <section class="band light" id="city-dna">
+    <span class="tiny">City DNA Scan</span>
+    <h2>HASIL KOTA</h2>
+    <p class="sub">5 kota terbaru · {{ $dna['ditemukan'] }} dari {{ $dna['total'] }} kota sudah muncul</p>
+
+    <div class="cards">
+      @forelse($cities as $c)
+        <div class="card">
+          <span class="no">Scan #{{ $c['id'] }}</span>
+          <h3>Kota {{ $c['kode'] }}</h3>
+          <div class="when">{{ $c['forum'] ? $c['forum'].' · ' : '' }}{{ $c['waktu'] }} WIB</div>
+          <ul>
+            @foreach($c['kartu'] as $i => $k)
+              <li><span class="nm">{{ $k['nama'] }}</span><span class="rl">Ronde {{ $i + 1 }}</span></li>
+            @endforeach
+          </ul>
+        </div>
+      @empty
+        <p class="kosong">Belum ada kota. Selesaikan City DNA Scan di game dulu.</p>
+      @endforelse
+    </div>
+
+    <div class="dna-grid">
+      @foreach($dna['slot'] as $slot)
+        @if($slot)
+          <div class="dna-slot on"><b>{{ $slot['kode'] }}</b><span>×{{ $slot['jumlah'] }}</span></div>
+        @else
+          <div class="dna-slot"><b>?</b></div>
+        @endif
+      @endforeach
+    </div>
+  </section>
+
   <!-- ============ FEEDBACK ============ -->
   <section class="band dark" id="feedback">
     <span class="tiny">Feedback</span>
@@ -176,7 +220,8 @@ main{margin:0 var(--side);position:relative;z-index:2}
     <span>Data MySQL · Laravel Eloquent</span>
     <span>Data mentah:
       <a href="{{ url('/api/feedback') }}">/api/feedback</a> ·
-      <a href="{{ url('/api/wheel') }}">/api/wheel</a>
+      <a href="{{ url('/api/wheel') }}">/api/wheel</a> ·
+        <a href="{{ url('/api/city') }}">/api/city</a>
     </span>
     <label><input type="checkbox" id="auto" checked> Perbarui otomatis tiap 10 detik</label>
   </footer>
