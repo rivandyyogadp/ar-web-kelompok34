@@ -45,6 +45,27 @@ class HasilController
         return $tanggal ? $tanggal->copy()->timezone('Asia/Jakarta')->format('d/m/Y H:i') : '-';
     }
 
+    // Nama forum untuk satu scan. Kalau game tidak mengirim forumName,
+    // pakai sesi roulette terakhir yang dibuat sebelum scan tersebut.
+    private function forum(CityResult $c): ?string
+    {
+        return $c->forum_name ?: RouletteSession::where('created_at', '<=', $c->created_at)
+            ->latest('id')->value('forum_name');
+    }
+
+    // "01-03-03" -> URL public/kota/01-03-03.png (null kalau gambarnya belum ada)
+    private function gambar(string $kode): ?string
+    {
+        foreach (['png', 'jpg', 'jpeg', 'webp'] as $ext) {
+            $file = "kota/{$kode}.{$ext}";
+            if (is_file(public_path($file))) {
+                return asset($file) . '?v=' . filemtime(public_path($file));
+            }
+        }
+
+        return null;
+    }
+
     public function index()
     {
         $sessions = RouletteSession::with('players')->latest('id')->take(5)->get()
@@ -76,7 +97,7 @@ class HasilController
             ->map(function ($c) {
                 return [
                     'id'    => $c->id,
-                    'forum' => $c->forum_name,
+                    'forum' => $this->forum($c),
                     'kode'  => $this->ringkas($c->city_code),
                     'waktu' => $this->waktu($c->created_at),
                     'kartu' => [$this->kartu($c->card1), $this->kartu($c->card2), $this->kartu($c->card3)],
@@ -86,7 +107,11 @@ class HasilController
         // Kota unik yang sudah pernah muncul, beserta berapa kali.
         $ditemukan = CityResult::selectRaw('city_code, COUNT(*) as jumlah')
             ->groupBy('city_code')->orderBy('city_code')->get()
-            ->map(fn ($r) => ['kode' => $this->ringkas($r->city_code), 'jumlah' => (int) $r->jumlah])
+            ->map(function ($r) {
+                $kode = $this->ringkas($r->city_code);
+
+                return ['kode' => $kode, 'jumlah' => (int) $r->jumlah, 'gambar' => $this->gambar($kode)];
+            })
             ->all();
 
         $dna = [
